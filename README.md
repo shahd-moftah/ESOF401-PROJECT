@@ -46,27 +46,16 @@ not part of the API.
 
 ```
 esof401-final/
-â”œâ”€â”€ app.py                      # the Flask application
-â”œâ”€â”€ load_test.py                # small traffic generator (standard library only)
-â”œâ”€â”€ requirements.txt            # Python dependencies
-â”œâ”€â”€ pytest.ini                  # test configuration
-â”œâ”€â”€ Dockerfile                  # image definition for the app
-â”œâ”€â”€ docker-compose.yml          # app, Prometheus, Grafana, Loki, Promtail
-â”œâ”€â”€ tests/
-â”‚   â””â”€â”€ test_app.py             # 10 automated tests (pytest)
-â”œâ”€â”€ .github/
-â”‚   â””â”€â”€ workflows/
-â”‚       â””â”€â”€ ci.yml              # CI: 1 build -> 2 test -> 3 package
-â”œâ”€â”€ docs/
-â”‚   â””â”€â”€ architecture.png        # architecture diagram
-â””â”€â”€ monitoring/
-    â”œâ”€â”€ prometheus/prometheus.yml
-    â”œâ”€â”€ prometheus/alert-rules.yml
-    â”œâ”€â”€ grafana/provisioning/datasources/datasources.yml
-    â”œâ”€â”€ grafana/provisioning/dashboards/dashboards.yml
-    â”œâ”€â”€ grafana/dashboards/task-api-dashboard.json
-    â”œâ”€â”€ loki/loki-config.yml
-    â””â”€â”€ promtail/promtail-config.yml
+|-- app.py
+|-- load_test.py
+|-- requirements.txt
+|-- pytest.ini
+|-- Dockerfile
+|-- docker-compose.yml
+|-- tests/test_app.py
+|-- .github/workflows/ci.yml
+|-- docs/architecture.png
++-- monitoring/  (prometheus, grafana, loki, promtail)
 ```
 
 ## 4. How to run it
@@ -142,5 +131,3 @@ The same tests run automatically in GitHub Actions on every push.
 * No passwords, tokens or keys are committed. The Grafana admin password `admin` is a
   local demo value set in `docker-compose.yml`; in a real deployment it would come from
   a secret or an environment file.
-* Pushing the image to a registry (GHCR) is prepared as a commented optional step at the
-  end of the `package` job in `.github/workflows/ci.yml`.

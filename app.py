@@ -21,7 +21,7 @@ from werkzeug.exceptions import HTTPException
 
 APP_NAME = "esof401-task-api"
 AUTHOR = "Shahd Moftah"
-STUDENT_ID = "20232022118"   # <-- change this to your real student number
+STUDENT_ID = "20232022118"
 
 
 class JsonFormatter(logging.Formatter):
