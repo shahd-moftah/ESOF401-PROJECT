@@ -1,8 +1,4 @@
-# ---------------------------------------------------------------------------
-# Grafana data sources, provisioned automatically at startup.
-# No manual clicking needed: Grafana reads this file when it starts.
-# ---------------------------------------------------------------------------
-apiVersion: 1
+﻿apiVersion: 1
 
 datasources:
   - name: Prometheus

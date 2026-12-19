@@ -1,15 +1,7 @@
-# ---------------------------------------------------------------------------
-# Prometheus alerting rules.
-# Prometheus evaluates these rules every 5 seconds (evaluation_interval).
-# A rule that is true for its "for" duration becomes FIRING and is visible on
-# http://localhost:9090/alerts . No Alertmanager is needed to see the state;
-# an Alertmanager would only add e-mail or Slack delivery on top.
-# ---------------------------------------------------------------------------
-groups:
+﻿groups:
   - name: task-api
     rules:
 
-      # The service is not answering at all: Prometheus cannot scrape it.
       - alert: TaskApiDown
         expr: up{job="task-api"} == 0
         for: 30s
@@ -19,9 +11,6 @@ groups:
           summary: "Task API is not reachable"
           description: "Prometheus has failed to scrape app:5000/metrics for 30 seconds."
 
-      # Too many requests are ending with a 4xx or 5xx status code.
-      # The load test produces 400s and 404s on purpose, so this rule can be
-      # seen firing during the demonstration.
       - alert: ElevatedErrorRate
         expr: sum(rate(http_requests_total{status=~"4..|5.."}[1m])) > 0.05
         for: 1m
@@ -31,7 +20,6 @@ groups:
           summary: "Elevated error rate on the Task API"
           description: "More than 0.05 error responses per second over the last minute."
 
-      # The 95th percentile of the response time is above half a second.
       - alert: HighResponseTime
         expr: 1000 * histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[1m]))) > 500
         for: 1m

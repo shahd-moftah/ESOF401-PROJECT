@@ -1,8 +1,4 @@
-# ---------------------------------------------------------------------------
-# Loki configuration (log storage).
-# Single binary, filesystem storage: enough for a local demo.
-# ---------------------------------------------------------------------------
-auth_enabled: false
+﻿auth_enabled: false
 
 server:
   http_listen_port: 3100

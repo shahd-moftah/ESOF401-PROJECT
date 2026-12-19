@@ -1,4 +1,4 @@
-"""
+﻿"""
 Small traffic generator for the Task API.
 
 It sends a mix of valid and invalid requests, so the monitoring stack has

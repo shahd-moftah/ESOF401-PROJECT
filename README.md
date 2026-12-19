@@ -1,4 +1,4 @@
-# ESOF401 Software Deployment - Final Project
+﻿# ESOF401 Software Deployment - Final Project
 
 **Task API** - a small REST service deployed with Docker, tested and packaged by
 GitHub Actions, monitored with Prometheus and Grafana, with its logs collected by
@@ -7,7 +7,7 @@ Promtail into Loki.
 | | |
 |---|---|
 | **Student** | Shahd Moftah |
-| **Student ID** | YOUR_STUDENT_ID |
+| **Student ID** | 20232022118 |
 | **Course** | ESOF401 Software Deployment |
 | **Project** | Final project - "From Code to Production" |
 
@@ -46,27 +46,27 @@ not part of the API.
 
 ```
 esof401-final/
-├── app.py                      # the Flask application
-├── load_test.py                # small traffic generator (standard library only)
-├── requirements.txt            # Python dependencies
-├── pytest.ini                  # test configuration
-├── Dockerfile                  # image definition for the app
-├── docker-compose.yml          # app, Prometheus, Grafana, Loki, Promtail
-├── tests/
-│   └── test_app.py             # 10 automated tests (pytest)
-├── .github/
-│   └── workflows/
-│       └── ci.yml              # CI: 1 build -> 2 test -> 3 package
-├── docs/
-│   └── architecture.png        # architecture diagram
-└── monitoring/
-    ├── prometheus/prometheus.yml
-    ├── prometheus/alert-rules.yml
-    ├── grafana/provisioning/datasources/datasources.yml
-    ├── grafana/provisioning/dashboards/dashboards.yml
-    ├── grafana/dashboards/task-api-dashboard.json
-    ├── loki/loki-config.yml
-    └── promtail/promtail-config.yml
+â”œâ”€â”€ app.py                      # the Flask application
+â”œâ”€â”€ load_test.py                # small traffic generator (standard library only)
+â”œâ”€â”€ requirements.txt            # Python dependencies
+â”œâ”€â”€ pytest.ini                  # test configuration
+â”œâ”€â”€ Dockerfile                  # image definition for the app
+â”œâ”€â”€ docker-compose.yml          # app, Prometheus, Grafana, Loki, Promtail
+â”œâ”€â”€ tests/
+â”‚   â””â”€â”€ test_app.py             # 10 automated tests (pytest)
+â”œâ”€â”€ .github/
+â”‚   â””â”€â”€ workflows/
+â”‚       â””â”€â”€ ci.yml              # CI: 1 build -> 2 test -> 3 package
+â”œâ”€â”€ docs/
+â”‚   â””â”€â”€ architecture.png        # architecture diagram
+â””â”€â”€ monitoring/
+    â”œâ”€â”€ prometheus/prometheus.yml
+    â”œâ”€â”€ prometheus/alert-rules.yml
+    â”œâ”€â”€ grafana/provisioning/datasources/datasources.yml
+    â”œâ”€â”€ grafana/provisioning/dashboards/dashboards.yml
+    â”œâ”€â”€ grafana/dashboards/task-api-dashboard.json
+    â”œâ”€â”€ loki/loki-config.yml
+    â””â”€â”€ promtail/promtail-config.yml
 ```
 
 ## 4. How to run it

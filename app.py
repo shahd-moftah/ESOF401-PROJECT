@@ -1,4 +1,4 @@
-"""
+﻿"""
 ESOF401 Software Deployment - Final Project
 Task API: a very small REST service used to demonstrate deployment tooling
 (Docker, GitHub Actions, Prometheus + Grafana, Loki).
@@ -19,20 +19,11 @@ from prometheus_client import (CONTENT_TYPE_LATEST, Counter, Histogram,
                                generate_latest)
 from werkzeug.exceptions import HTTPException
 
-# ---------------------------------------------------------------------------
-# 1. Project identity (also visible in /health, in the logs, and on screenshots)
-# ---------------------------------------------------------------------------
 APP_NAME = "esof401-task-api"
 AUTHOR = "Shahd Moftah"
 STUDENT_ID = "20232022118"   # <-- change this to your real student number
 
 
-# ---------------------------------------------------------------------------
-# 2. Logging: one JSON object per line, written to standard output.
-#    Docker collects stdout, and Promtail reads Docker's log files, so the same
-#    line appears in the terminal, in `docker logs` and in Grafana (Loki),
-#    where it can be filtered by level.
-# ---------------------------------------------------------------------------
 class JsonFormatter(logging.Formatter):
     """Turns a log record into one line of structured JSON."""
 
@@ -53,14 +44,8 @@ handler.setFormatter(JsonFormatter())
 logging.basicConfig(level=logging.INFO, handlers=[handler])
 
 log = logging.getLogger(APP_NAME)
-# Flask's own request logger would print every request a second time.
-# We log requests ourselves in the middleware below, so keep Flask quiet.
 logging.getLogger("werkzeug").setLevel(logging.WARNING)
 
-# ---------------------------------------------------------------------------
-# 3. Prometheus metrics.
-#    These are simple counters/histograms that Prometheus reads from /metrics.
-# ---------------------------------------------------------------------------
 REQUEST_COUNT = Counter(
     "http_requests_total",
     "Total number of HTTP requests",
@@ -78,14 +63,9 @@ TASKS_CREATED = Counter(
 
 app = Flask(__name__)
 
-# In-memory "database". It is simple on purpose: this project is about
-# deployment and observability, not about databases.
 TASKS = {}
 
 
-# ---------------------------------------------------------------------------
-# 4. Middleware: time every request, log it, and count it for Prometheus.
-# ---------------------------------------------------------------------------
 @app.before_request
 def start_timer():
     request._start_time = time.time()
@@ -107,9 +87,6 @@ def log_and_count(response):
     return response
 
 
-# ---------------------------------------------------------------------------
-# 5. Endpoints
-# ---------------------------------------------------------------------------
 @app.get("/health")
 def health():
     """Liveness/readiness check used by Docker, CI and monitoring."""
@@ -134,9 +111,6 @@ def create_task():
     """Create a task. Body: {"title": "some text"}"""
     data = request.get_json(silent=True)
 
-    # A body that is not a JSON object (a list, a number, broken JSON) is a
-    # client error, and it is logged at ERROR level because it means the
-    # caller is sending something the API cannot work with.
     if not isinstance(data, dict):
         log.error("Invalid request body: expected a JSON object")
         return jsonify({"error": "body must be a JSON object"}), 400
@@ -177,10 +151,6 @@ def delete_task(task_id):
     return jsonify({"deleted": task_id})
 
 
-# ---------------------------------------------------------------------------
-# 6. Safety net: an unexpected exception is logged at ERROR level with its
-#    traceback and answered with a 500, instead of crashing the request.
-# ---------------------------------------------------------------------------
 @app.errorhandler(Exception)
 def handle_unexpected_error(error):
     if isinstance(error, HTTPException):
@@ -189,10 +159,6 @@ def handle_unexpected_error(error):
     return jsonify({"error": "internal server error"}), 500
 
 
-# ---------------------------------------------------------------------------
-# 7. Metrics endpoint. Prometheus scrapes this path every 5 seconds.
-#    This is an infrastructure endpoint, not one of the four API endpoints.
-# ---------------------------------------------------------------------------
 @app.get("/metrics")
 def metrics():
     return Response(generate_latest(), content_type=CONTENT_TYPE_LATEST)
@@ -207,6 +173,4 @@ if __name__ == "__main__":
         STUDENT_ID,
         port,
     )
-    # Local development server. Inside Docker the app is started with gunicorn
-    # (see the Dockerfile), which is a production-grade WSGI server.
     app.run(host="0.0.0.0", port=port)

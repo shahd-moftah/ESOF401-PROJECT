@@ -1,13 +1,4 @@
-# ---------------------------------------------------------------------------
-# docker-compose.yml
-# One command starts the whole system:
-#   app        -> the Task API (built from the Dockerfile)
-#   prometheus -> collects metrics from the app
-#   grafana    -> dashboards for metrics and logs
-#   loki       -> stores the logs
-#   promtail   -> reads the Docker logs and ships them to Loki
-# ---------------------------------------------------------------------------
-services:
+﻿services:
 
   app:
     build: .

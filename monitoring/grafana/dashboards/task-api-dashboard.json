@@ -18,7 +18,7 @@
       "gridPos": { "h": 3, "w": 24, "x": 0, "y": 0 },
       "options": {
         "mode": "markdown",
-        "content": "**Author:** Shahd Moftah  |  **Student ID:** YOUR_STUDENT_ID  |  **Course:** ESOF401 Software Deployment - Final Project  |  **Stack:** Docker + GitHub Actions + Prometheus + Grafana + Loki"
+        "content": "**Author:** Shahd Moftah  |  **Student ID:** 20232022118  |  **Course:** ESOF401 Software Deployment - Final Project  |  **Stack:** Docker + GitHub Actions + Prometheus + Grafana + Loki"
       }
     },
     {

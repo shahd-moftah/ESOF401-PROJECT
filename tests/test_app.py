@@ -1,4 +1,4 @@
-"""
+﻿"""
 Automated tests for the Task API.
 
 Run them from the project root with:
@@ -11,7 +11,6 @@ import sys
 
 import pytest
 
-# Make sure the project root is importable when pytest is started from anywhere.
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from app import TASKS, app  # noqa: E402
