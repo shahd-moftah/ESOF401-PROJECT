@@ -1,0 +1,16 @@
+# ---------------------------------------------------------------------------
+# Tells Grafana to load every dashboard JSON file from /var/lib/grafana/dashboards
+# (that folder is the ./monitoring/grafana/dashboards folder on your PC).
+# ---------------------------------------------------------------------------
+apiVersion: 1
+
+providers:
+  - name: esof401
+    orgId: 1
+    folder: ESOF401
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    allowUiUpdates: true
+    options:
+      path: /var/lib/grafana/dashboards

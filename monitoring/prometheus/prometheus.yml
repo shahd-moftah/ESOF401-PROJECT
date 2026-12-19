@@ -1,0 +1,27 @@
+# ---------------------------------------------------------------------------
+# Prometheus configuration
+# Scrape interval is 5 seconds (instead of the default 1 minute) so the graphs
+# fill up quickly while testing and while taking screenshots.
+# ---------------------------------------------------------------------------
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+# Alert rules are loaded from this file (mounted from ./monitoring/prometheus).
+rule_files:
+  - /etc/prometheus/alert-rules.yml
+
+scrape_configs:
+  # The Task API container. "app" is the service name in docker-compose.yml,
+  # and Docker's internal DNS resolves it to the container IP.
+  - job_name: "task-api"
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["app:5000"]
+        labels:
+          service: esof401-task-api
+
+  # Prometheus monitors itself as well.
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
